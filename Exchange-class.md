@@ -2,7 +2,9 @@
 
 The Exchange class defines an AMQP exchange. Normally only created from within a connection with `declareExchange()`.
 
-### methods
+## Contains
+
+methods
 
 - [constructor](constructor)
 - [delete](delete)
@@ -15,9 +17,13 @@ The Exchange class defines an AMQP exchange. Normally only created from within a
 - [startConsumer](startConsumer)
 - [stopConsumer](stopConsumer)
 
-### properties
+properties
 
 - [initialized](initialized)
+
+## Detailed reference
+
+A detailed reference explaining the meaning and use of each method and property.
 
 
 
