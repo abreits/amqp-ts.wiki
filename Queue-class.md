@@ -226,6 +226,6 @@ A detailed reference explaining the meaning and use of each method and property.
 >         console.log("Queue consumerCount", result.consumerCount);
 >         // stuff to do
 >     }
->     queue.initialized.catch(() => {
+>     queue.initialized.catch((err) => {
 >         // something went wrong
 >     }
