@@ -206,7 +206,7 @@ A detailed reference explaining the meaning and use of each method and property.
 >         console.log("Exchange initialized: " + result.exchange);
 >         // stuff to do
 >     }
->     exchange.initialized.catch(() => {
+>     exchange.initialized.catch((err) => {
 >         // something went wrong
 >     }
 
