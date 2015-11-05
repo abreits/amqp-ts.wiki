@@ -1,7 +1,7 @@
 API Reference    <a name="api"></a>
 -------------
 
-- [Connection](#connection)
+- [Connection](api reference/connection)
   - [constructor](#connection_constructor)
   - [close](#connection_close)
   - [declareExchange](#connection_declareExchange)
