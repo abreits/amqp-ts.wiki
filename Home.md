@@ -3,8 +3,8 @@ amqp-ts (AMQP TypeScript)
 
 - [What's new](whatsnew)
 - [Roadmap](roadmap)
-- [Building the library](doc/build)
-- [API reference](doc/api)
+- [Building the library](build)
+- [API reference](api reference)
 
 
 Overview    <a name="overview"></a>
@@ -20,7 +20,7 @@ It does depend on the following npm libraries:
 - [bluebird](https://github.com/petkaantonov/bluebird)
 - [winston](https://github.com/winstonjs/winston)
 
-The DefinitelyTyped [tsd] tool is used to manage the typescript type definitions.
+The DefinitelyTyped [tsd](http://definitelytyped.org/tsd) tool is used to manage the typescript type definitions.
 
 
 ### Lazy Initialization
