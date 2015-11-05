@@ -1,10 +1,13 @@
 amqp-ts (AMQP TypeScript)
 =========================
 
-- [What's new](whatsnew)
-- [Roadmap](roadmap)
-- [Building the library](build)
-- [API reference](api reference)
+## Table of Contents
+
+- [Overview](#overview)
+- [What's New](whatsnew)
+- [Roadmap](Roadmap)
+- [Building the Library](Building the Library)
+- [API Reference](API Reference)
 
 
 Overview    <a name="overview"></a>
@@ -12,9 +15,16 @@ Overview    <a name="overview"></a>
 
 Amqp-ts is a library for nodejs that simplifies communication with AMQP message busses written in Typescript. It has been tested on RabbitMQ. It uses the [amqplib](http://www.squaremobius.net/amqp.node/) library by [Michael Bridgen (squaremo)](https://github.com/squaremo).
 
-This is a work in progress, currently in a late beta state.
+##### Defining Features
 
-It is compatible with the Typescript 1.6 module type definition resulution for node.js.
+- [High level non opinioned library], no need to worry about channels etc.
+- ['Lazy' initialization](#initialization), async AMQP dependencies are resolved automatically
+- [Automatic reconnection](#reconnect), when the connection with the AMQP server fails, the whole connection and configuration is rebuilt automatically
+- Written in typescript, it is compatible with the Typescript 1.6 module type definition resulution for node.js.
+
+##### Current status
+
+This is a work in progress, currently in a late beta state.
 
 It does depend on the following npm libraries:
 - [bluebird](https://github.com/petkaantonov/bluebird)
@@ -22,8 +32,7 @@ It does depend on the following npm libraries:
 
 The DefinitelyTyped [tsd](http://definitelytyped.org/tsd) tool is used to manage the typescript type definitions.
 
-
-### Lazy Initialization
+## Lazy Initialization    <a name="initialization"></a>
 
 No need to nest functionality, just create a connection, declare your exchanges, queues and
 bindings and send and receive messages. The library takes care of any direct dependencies.
@@ -31,7 +40,7 @@ bindings and send and receive messages. The library takes care of any direct dep
 If you define an exchange and a queue and bind the queue to the exchange and want to make
 sure that the queue is connected to the exchange before you send a message to the exchange you can call the `connection.completeConfiguration()` method and act on the promise it returns.
 
-#### ES6/Typescript Example
+##### ES6/Typescript Example
 
     import * as Amqp from "amqp-ts";
 
@@ -53,7 +62,7 @@ sure that the queue is connected to the exchange before you send a message to th
         exchange.send("Test2");
     });
 
-#### Javascript Example
+##### Javascript Example
 
     var Amqp = require("amqp-ts");
 
@@ -76,12 +85,12 @@ sure that the queue is connected to the exchange before you send a message to th
     });
 
 
-### Automatic Reconnection
+## Automatic Reconnection    <a name="reconnect"></a>
 
 When the library detects that the connection with the AMQP server is lost, it tries to automatically reconnect to the server.
 
 This is still an experimental feature and has not been thoroughly tested.
 
-### Logging    <a name="logging"></a>
+## Logging    <a name="logging"></a>
 
 TODO: describe winston configuration. Maybe changed or removed in future versions.
