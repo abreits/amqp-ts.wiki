@@ -4,7 +4,7 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 
 ## Contains
 
-methods
+##### methods
 
 - [constructor](#constructor)
 - [delete](#delete)
@@ -16,7 +16,7 @@ methods
 - [startConsumer](#startConsumer)
 - [stopConsumer](#stopConsumer)
 
-properties
+##### properties
 
 - [initialized](Queue class#initialized)
 
@@ -31,13 +31,13 @@ A detailed reference explaining the meaning and use of each method and property.
                   options?: Queue.StartConsumerOptions)
 > Creates an queue for a connection. Normally only called from within a connection with `declareQueue()`.
 >
-> parameters
+> ##### parameters
 > -   `connection: Connection` : Connection this queue is declared for
 > -   `name: string` : queue name.
 > -   `type?: string` : queue type, a  valid AMQP queue type name.
 > -   `options?: Queue.StartConsumerOptions` : queue options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue).
 >
-> example
+> ##### example
 >
 >     // normally not used directly, but from a connection
 >     connection.declareQueue("queueName", "amq.topic", {durable: false});
@@ -48,10 +48,10 @@ A detailed reference explaining the meaning and use of each method and property.
     queue.delete (): Promise<void>
 > Delete the queue
 >
-> result
+> ##### result
 > -   `Promise<void>` : promise that resolves when the queue is deleted (or an error has occurred).
 >
-> example
+> ##### example
 >
 >     queue.delete().then(() => {
 >         // do things when the queue is deleted
@@ -61,10 +61,10 @@ A detailed reference explaining the meaning and use of each method and property.
     queue.close (): Promise<void>
 > Close the queue only in amqp-ts, does not delete a persistent queue
 >
-> result
+> ##### result
 > -   `Promise<void>` : promise that resolves when the queue is closed (or an error has occurred).
 >
-> example
+> ##### example
 >
 >     queue.delete().then(() => {
 >         // do things when the queue is deleted
@@ -77,15 +77,15 @@ A detailed reference explaining the meaning and use of each method and property.
                : Promise<void>
 > Bind this queue to an exchange.
 >
-> parameters
+> ##### parameters
 > -   `source: Exchange` : source exchange this queue is connected to.
 > -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
 > -   `args?: any` : object containing extra arguments that may be required for the particular exchange type
 >
-> result
+> ##### result
 > -   `Promise<Binding>` : promise that resolves when the binding is initialized
 >
-> example
+> ##### example
 >
 >     // normal use
 >     destQueue.bind(sourceExchange);
@@ -102,15 +102,15 @@ A detailed reference explaining the meaning and use of each method and property.
                  : Promise<void>
 > Remove binding.
 >
-> parameters
+> ##### parameters
 > -   `source: Exchange` : source exchange this queue is connected to.
 > -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
 > -   `args?: any` : object containing extra arguments that may be required for the particular exchange type.
 >
-> result
+> ##### result
 > -   `Promise<Binding>` : promise that resolves when the binding is removed.
 >
-> example
+> ##### example
 >
 >     destQueue.unbind(sourceExchange).then(() => {
 >         // do things when the binding is removed
@@ -123,7 +123,7 @@ A detailed reference explaining the meaning and use of each method and property.
                   : void
 > Publish a message to an queue.
 >
-> parameters
+> ##### parameters
 > -   `content: any` : the content to be sent to the queue. the following preprocessing takes place if it is a:
 >   - *Buffer* : send the content as is (no preprocessing).
 >   - *string* : create a Buffer from the string and send that buffer.
@@ -131,7 +131,7 @@ A detailed reference explaining the meaning and use of each method and property.
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 > -   `options?: any` : publish options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_publish).
 >
-> example
+> ##### example
 >
 >     queue.publish("ExampleMessageString");
 
@@ -139,17 +139,17 @@ A detailed reference explaining the meaning and use of each method and property.
 ##### queue.rpc ( requestParameters: any): Promise<any>
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
 >
-> parameters
+> ##### parameters
 > -   `requestParameters: any` : the rpc parameters to be sent to the exchange. the following preprocessing takes place if it is a
 >   - *Buffer* : send the content as is (no preprocessing)
 >   - *string* : create a Buffer from the string and send that buffer
 >   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the result is received
 >
-> example
+> ##### example
 >
 >     queue.rpc("Parameters").then((result) => {
 >       console.log("Rpc result: " + result);
@@ -163,17 +163,17 @@ A detailed reference explaining the meaning and use of each method and property.
 > Only one consumer can be active per queue.
 > Under water it creates a consumerqueue with consumerQueueName that is bound to the queue, from which the messages are read.
 >
-> parameters
+> ##### parameters
 > -   `onMessage: (msg: any, channel?: AmqpLib.Channel) => any` : function that processes the messages.
 > If the `rawMessage` option is set to true in the options, the 'raw' message, as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), is sent and the amqplib channel is passed as an extra parameter to allow acknowledgement of messages. Otherwise extra processing is done:
 >    - the raw message content is converted from a buffer to a string or Object and sent as the msg parameter.
 >    - if the raw message contains a 'replyTo' property, the result of the onMessage function is sent back to a queue with that name (used with rpc).
 > -   `options?: Queue.StartConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), an extra property `rawMessage` has been added to allow more low level message processing.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the consumer is started
 >
-> example
+> ##### example
 >
 >     // 'normal' consumer
 >     queue.startConsumer((msg) => {
@@ -206,10 +206,10 @@ A detailed reference explaining the meaning and use of each method and property.
     queue.stopConsumer (): Promise<void>
 > Stops the consumer function and deletes the queue and binding created in startConsumer.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the consumer is stopped
 >
-> example
+> ##### example
 >
 >     queue.stopConsumer();
 
@@ -217,7 +217,7 @@ A detailed reference explaining the meaning and use of each method and property.
     queue.initialized: Promise<Queue.InitializeResult>
 > indicates whether the queue initialization is resolved (or rejected)
 >
-> example
+> ##### example
 >
 >     queue.initialized.then((result) => {
 >         console.log("Queue initialized!");
