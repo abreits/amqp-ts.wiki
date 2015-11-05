@@ -95,11 +95,11 @@ A detailed reference explaining the meaning and use of each method and property.
 >         // do things when the binding is initialized
 >     });
 
-##### queue.unbind <a name="unbind"></a>
-##### queue.unbind ( source: Exchange,
-                     pattern?: string,
-                     args?: any)
-                   : Promise<void>
+### queue.unbind <a name="unbind"></a>
+    queue.unbind ( source: Exchange,
+                   pattern?: string,
+                   args?: any)
+                 : Promise<void>
 > Remove binding.
 >
 > parameters
