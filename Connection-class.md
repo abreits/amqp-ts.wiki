@@ -38,7 +38,7 @@ A detailed reference explaining the meaning and use of each method and property.
 
 
 ### connection.close <a name="close"></a>
-    connection.close (): Promise < void >
+    connection.close (): Promise<void>
 > Closes the connection
 >
 > result
@@ -88,7 +88,7 @@ A detailed reference explaining the meaning and use of each method and property.
 
 
 ### connection.completeConfiguration <a name="completeConfiguration"></a>
-    connection.completeConfiguration (): Promise < void >
+    connection.completeConfiguration (): Promise<void>
 > Makes sure every defined Exchange, Queue and Binding for this Connection is resolved.
 >
 > result
@@ -102,7 +102,7 @@ A detailed reference explaining the meaning and use of each method and property.
 
 
 ### connection.deleteConfiguration <a name="deleteConfiguration"></a>
-    connection.deleteConfiguration (): Promise < void >
+    connection.deleteConfiguration (): Promise<void>
 > Deletes every defined Exchange, Queue and Binding defined in this Connection.
 > <br>**warning:** this deletes the exchanges, queues and bindings from the AMQP server, even if they already existed before.
 >
@@ -119,7 +119,7 @@ A detailed reference explaining the meaning and use of each method and property.
 
 
 ### connection.initialized <a name="initialized"></a>
-    connection.initialized: Promise < void >
+    connection.initialized: Promise<void>
 > indicates whether the connection initialization is resolved (or rejected)
 >
 > example
