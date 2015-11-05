@@ -27,6 +27,7 @@ Amqp-ts is a library for nodejs that simplifies communication with AMQP message 
 This is a work in progress, currently in a late beta state.
 
 It does depend on the following npm libraries:
+- [amqplib](http://www.squaremobius.net/amqp.node/)
 - [bluebird](https://github.com/petkaantonov/bluebird)
 - [winston](https://github.com/winstonjs/winston)
 
