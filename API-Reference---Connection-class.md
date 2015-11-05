@@ -116,7 +116,6 @@ A detailed reference explaining the meaning and use of each method and property.
 >         // everything we created has been removed from the server
 >         connection.close();
 >     });
-[back to API reference](#api)
 
 
 ### connection.initialized <a name="initialized"></a>
