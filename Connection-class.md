@@ -64,7 +64,7 @@ A detailed reference explaining the meaning and use of each method and property.
 > ##### result
 > -   `Exchange` : the declared exchange.
 >
-> example
+> ##### example
 >
 >     connection.declareExchange("exchangeName", "amq.topic", {durable: false});
 
