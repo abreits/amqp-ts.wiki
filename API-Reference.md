@@ -1,27 +1,15 @@
-## [Connection class](Connection class)
+The amqp-ts API is designed with the following 3 classes:
 
-The connection class defines the connection with the AMQP server.
-
-### methods
-
+##### [Connection class](Connection class)
 - [constructor](Connection class#constructor)
 - [close](Connection class#close)
 - [declareExchange](Connection class#declareExchange)
 - [declareQueue](Connection class#declareQueue)
 - [completeConfiguration](Connection class#completeConfiguration)
 - [deleteConfiguration](Connection class#deleteConfiguration)
-
-### properties
-
 - [initialized](Connection class#initialized)
 
-
-## [Exchange class](Exchange class)
-
-The Exchange class defines an AMQP exchange. Normally only created from within a connection with `declareExchange()`.
-
-### methods
-
+##### [Exchange class](Exchange class)
 - [constructor](Exchange class#constructor)
 - [delete](Exchange class#delete)
 - [close](Exchange class#close)
@@ -32,18 +20,9 @@ The Exchange class defines an AMQP exchange. Normally only created from within a
 - [consumerQueueName](Exchange class#consumerQueueName)
 - [startConsumer](Exchange class#startConsumer)
 - [stopConsumer](Exchange class#stopConsumer)
-
-### properties
-
 - [initialized](Exchange class#initialized)
 
-
-## [Queue class](Queue class)
-
-The Queue class defines an AMQP queue. Normally only created from within a connection with `declareQueue()`.
-
-### methods
-
+##### [Queue class](Queue class)
 - [constructor](Queue class#constructor)
 - [delete](Queue class#delete)
 - [close](Queue class#close)
@@ -53,7 +32,4 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 - [rpc](Queue class#rpc)
 - [startConsumer](Queue class#startConsumer)
 - [stopConsumer](Queue class#stopConsumer)
-
-### properties
-
 - [initialized](Queue class#initialized)
