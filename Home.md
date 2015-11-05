@@ -90,7 +90,3 @@ sure that the queue is connected to the exchange before you send a message to th
 When the library detects that the connection with the AMQP server is lost, it tries to automatically reconnect to the server.
 
 This is still an experimental feature and has not been thoroughly tested.
-
-## Logging    <a name="logging"></a>
-
-TODO: describe winston configuration. Maybe changed or removed in future versions.
