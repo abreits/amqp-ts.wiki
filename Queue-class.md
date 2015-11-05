@@ -136,7 +136,7 @@ A detailed reference explaining the meaning and use of each method and property.
 >     queue.publish("ExampleMessageString");
 
 ### queue.rpc <a name="rpc"></a>
-##### queue.rpc ( requestParameters: any): Promise<any>
+    queue.rpc ( requestParameters: any): Promise<any>
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
 >
 > ##### parameters
