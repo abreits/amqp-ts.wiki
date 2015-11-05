@@ -1,4 +1,4 @@
-## [Connection class](API Reference - Connection)
+## [Connection class](Connection class)
 
 The connection class defines the connection with the AMQP server.
 
@@ -13,47 +13,47 @@ The connection class defines the connection with the AMQP server.
 
 ### properties
 
-- [initialized](API Reference - Connection#initialized)
+- [initialized](Connection class#initialized)
 
 
-## [Exchange class](API Reference - Exchange)
+## [Exchange class](Exchange class)
 
 The Exchange class defines an AMQP exchange. Normally only created from within a connection with `declareExchange()`.
 
 ### methods
 
-- [constructor](API Reference - Exchange#constructor)
-- [delete](API Reference - Exchange#delete)
-- [close](API Reference - Exchange#close)
-- [bind](API Reference - Exchange#bind)
-- [unbind](API Reference - Exchange#unbind)
-- [publish](API Reference - Exchange#publish)
-- [rpc](API Reference - Exchange#rpc)
-- [consumerQueueName](API Reference - Exchange#consumerQueueName)
-- [startConsumer](API Reference - Exchange#startConsumer)
-- [stopConsumer](API Reference - Exchange#stopConsumer)
+- [constructor](Exchange class#constructor)
+- [delete](Exchange class#delete)
+- [close](Exchange class#close)
+- [bind](Exchange class#bind)
+- [unbind](Exchange class#unbind)
+- [publish](Exchange class#publish)
+- [rpc](Exchange class#rpc)
+- [consumerQueueName](Exchange class#consumerQueueName)
+- [startConsumer](Exchange class#startConsumer)
+- [stopConsumer](Exchange class#stopConsumer)
 
 ### properties
 
-- [initialized](API Reference - Exchange#initialized)
+- [initialized](Exchange class#initialized)
 
 
-## [Queue class](API Reference - Queue)
+## [Queue class](Queue class)
 
 The Queue class defines an AMQP queue. Normally only created from within a connection with `declareQueue()`.
 
 ### methods
 
-- [constructor](API Reference - Queue#constructor)
-- [delete](API Reference - Queue#delete)
-- [close](API Reference - Queue#close)
-- [bind](API Reference - Queue#bind)
-- [unbind](API Reference - Queue#unbind)
-- [publish](API Reference - Queue#publish)
-- [rpc](API Reference - Queue#rpc)
-- [startConsumer](API Reference - Queue#startConsumer)
-- [stopConsumer](API Reference - Queue#stopConsumer)
+- [constructor](Queue class#constructor)
+- [delete](Queue class#delete)
+- [close](Queue class#close)
+- [bind](Queue class#bind)
+- [unbind](Queue class#unbind)
+- [publish](Queue class#publish)
+- [rpc](Queue class#rpc)
+- [startConsumer](Queue class#startConsumer)
+- [stopConsumer](Queue class#stopConsumer)
 
 ### properties
 
-- [initialized](API Reference - Queue#initialized)
+- [initialized](Queue class#initialized)
