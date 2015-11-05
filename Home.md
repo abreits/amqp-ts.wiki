@@ -32,7 +32,7 @@ It does depend on the following npm libraries:
 
 The DefinitelyTyped [tsd](http://definitelytyped.org/tsd) tool is used to manage the typescript type definitions.
 
-## Lazy Initialization    <a name="initialization"></a>
+### Lazy Initialization    <a name="initialization"></a>
 
 No need to nest functionality, just create a connection, declare your exchanges, queues and
 bindings and send and receive messages. The library takes care of any direct dependencies.
@@ -85,7 +85,7 @@ sure that the queue is connected to the exchange before you send a message to th
     });
 
 
-## Automatic Reconnection    <a name="reconnect"></a>
+### Automatic Reconnection    <a name="reconnect"></a>
 
 When the library detects that the connection with the AMQP server is lost, it tries to automatically reconnect to the server.
 
