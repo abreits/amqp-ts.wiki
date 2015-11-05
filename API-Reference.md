@@ -1,4 +1,4 @@
-The amqp-ts API is designed with the following 3 classes:
+The amqp-ts API uses the following 3 classes:
 
 ##### [Connection class](Connection class)
 - [constructor](Connection class#constructor)
