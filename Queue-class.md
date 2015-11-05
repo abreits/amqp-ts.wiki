@@ -2,6 +2,8 @@
 
 The Queue class defines an AMQP queue. Normally only created from within a connection with `declareQueue()`.
 
+## Contains
+
 methods
 
 - [constructor](#constructor)
@@ -17,3 +19,7 @@ methods
 properties
 
 - [initialized](Queue class#initialized)
+
+## Detailed reference
+
+A detailed reference explaining the meaning and use of each method and property.
