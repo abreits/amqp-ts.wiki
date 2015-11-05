@@ -4,7 +4,7 @@ The connection class defines the connection with the AMQP server.
 
 ## Contains
 
-methods
+##### methods
 - [constructor](#constructor)
 - [close](#close)
 - [declareExchange](#declareExchange)
@@ -12,7 +12,7 @@ methods
 - [completeConfiguration](#completeConfiguration)
 - [deleteConfiguration](#deleteConfiguration)
 
-properties
+##### properties
 - [initialized](#initialized)
 
 ## Detailed reference
@@ -25,12 +25,12 @@ A detailed reference explaining the meaning and use of each method and property.
                   reconnectStrategy?: ReconnectStrategy)
 > Creates a new connection to an AMQP server
 >
-> parameters
+> ##### parameters
 > -   `url?: string` : amqp connection string in [amqplib.connect](http://www.squaremobius.net/amqp.node/channel_api.html#connect) format, defaults to `"amqp://localhost"`.
 > -   `socketOptions?: any` : socket options as explained in [amqplib.connect](http://www.squaremobius.net/amqp.node/channel_api.html#connect).
 > -   `reconnectStrategy?: ReconnectStrategy` : defines the reconnection strategy used, defaults to `{retries: 0 //forever//, interval: 1500 //ms//}`.
 >
-> example
+> ##### example
 >
 >     import * as Amqp from "amqp-ts";
 >
@@ -41,10 +41,10 @@ A detailed reference explaining the meaning and use of each method and property.
     connection.close (): Promise<void>
 > Closes the connection
 >
-> result
+> ##### result
 > -   `Promise<void>` : promise that resolves when the connection is closed.
 >
-> example
+> ##### example
 >
 >     connection.close();
 
@@ -56,12 +56,12 @@ A detailed reference explaining the meaning and use of each method and property.
                                : Exchange
 > Connect to the exchange on the server and create it if it does not already exist.
 >
-> parameters
+> ##### parameters
 > -   `name: string` : exchange name.
 > -   `type?: string` : exchange type, a  valid AMQP exchange type name.
 > -   `options?: Exchange.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertExchange).
 >
-> result
+> ##### result
 > -   `Exchange` : the declared exchange.
 >
 > example
@@ -75,14 +75,14 @@ A detailed reference explaining the meaning and use of each method and property.
                             : Queue
 > Connect to the queue on the server and create it if it does not already exist.
 >
-> parameters
+> ##### parameters
 > -   `name: string` : queue name.
 > -   `options?: Queue.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue).
 >
-> result
+> ##### result
 > -   `Queue` : the declared queue.
 >
-> example
+> ##### example
 >
 >     connection.declareQueue("queueName", {durable: false});
 
@@ -91,10 +91,10 @@ A detailed reference explaining the meaning and use of each method and property.
     connection.completeConfiguration (): Promise<void>
 > Makes sure every defined Exchange, Queue and Binding for this Connection is resolved.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when all defined exchanges, queues and bindings for the connection are resolved.
 >
-> example
+> ##### example
 >
 >     connection.completeConfiguration().then(() => {
 >         // do things when everything is in place
@@ -107,10 +107,10 @@ A detailed reference explaining the meaning and use of each method and property.
 > <br>**warning:** this deletes the exchanges, queues and bindings from the AMQP server, even if they already existed before.
 >
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when all defined exchanges, queue and bindings in the connection have been deleted.
 >
-> example
+> ##### example
 >
 >     connection.deleteConfiguration().then(() => {
 >         // everything we created has been removed from the server
@@ -122,7 +122,7 @@ A detailed reference explaining the meaning and use of each method and property.
     connection.initialized: Promise<void>
 > indicates whether the connection initialization is resolved (or rejected)
 >
-> example
+> ##### example
 >
 >     connection.initialized.then(() => {
 >         // stuff to do
