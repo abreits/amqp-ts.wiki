@@ -127,6 +127,6 @@ A detailed reference explaining the meaning and use of each method and property.
 >     connection.initialized.then(() => {
 >         // stuff to do
 >     }
->     connection.initialized.catch(() => {
+>     connection.initialized.catch((err) => {
 >         // something went wrong
 >     }
