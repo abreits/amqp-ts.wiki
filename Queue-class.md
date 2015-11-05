@@ -23,3 +23,209 @@ properties
 ## Detailed reference
 
 A detailed reference explaining the meaning and use of each method and property.
+
+### constructor <a name="constructor"></a>
+    constructor ( connection: Connection,
+                  name: string,
+                  type?: string,
+                  options?: Queue.StartConsumerOptions)
+> Creates an queue for a connection. Normally only called from within a connection with `declareQueue()`.
+>
+> parameters
+> -   `connection: Connection` : Connection this queue is declared for
+> -   `name: string` : queue name.
+> -   `type?: string` : queue type, a  valid AMQP queue type name.
+> -   `options?: Queue.StartConsumerOptions` : queue options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue).
+>
+> example
+>
+>     // normally not used directly, but from a connection
+>     connection.declareQueue("queueName", "amq.topic", {durable: false});
+>     // calls internally
+>     var queue = new Queue(connection, "queueName", "amq.topic", {durable: false});
+
+### queue.delete (): <a name="delete"></a>
+    queue.delete (): Promise<void>
+> Delete the queue
+>
+> result
+> -   `Promise<void>` : promise that resolves when the queue is deleted (or an error has occurred).
+>
+> example
+>
+>     queue.delete().then(() => {
+>         // do things when the queue is deleted
+>     });
+
+### queue.close <a name="close"></a>
+    queue.close (): Promise<void>
+> Close the queue only in amqp-ts, does not delete a persistent queue
+>
+> result
+> -   `Promise<void>` : promise that resolves when the queue is closed (or an error has occurred).
+>
+> example
+>
+>     queue.delete().then(() => {
+>         // do things when the queue is deleted
+>     });
+
+### queue.bind <a name="bind"></a>
+    queue.bind ( source: Exchange,
+                 pattern?: string,
+                 args?: any)
+               : Promise<void>
+> Bind this queue to an exchange.
+>
+> parameters
+> -   `source: Exchange` : source exchange this queue is connected to.
+> -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
+> -   `args?: any` : object containing extra arguments that may be required for the particular exchange type
+>
+> result
+> -   `Promise<Binding>` : promise that resolves when the binding is initialized
+>
+> example
+>
+>     // normal use
+>     destQueue.bind(sourceExchange);
+>
+>     // less frequently used, but may be useful in certain situations
+>     destQueue.bind(sourceExchange).then((binding) => {
+>         // do things when the binding is initialized
+>     });
+
+##### queue.unbind <a name="unbind"></a>
+##### queue.unbind ( source: Exchange,
+                     pattern?: string,
+                     args?: any)
+                   : Promise<void>
+> Remove binding.
+>
+> parameters
+> -   `source: Exchange` : source exchange this queue is connected to.
+> -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
+> -   `args?: any` : object containing extra arguments that may be required for the particular exchange type.
+>
+> result
+> -   `Promise<Binding>` : promise that resolves when the binding is removed.
+>
+> example
+>
+>     destQueue.unbind(sourceExchange).then(() => {
+>         // do things when the binding is removed
+>     });
+
+### queue.publish <a name="publish"></a>
+    queue.publish ( content: any,
+                    routingKey?: string,
+                    options?: any)
+                  : void
+> Publish a message to an queue.
+>
+> parameters
+> -   `content: any` : the content to be sent to the queue. the following preprocessing takes place if it is a:
+>   - *Buffer* : send the content as is (no preprocessing).
+>   - *string* : create a Buffer from the string and send that buffer.
+>   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`.
+> -   `routingKey?: string` : routing key for the message, defaults to `""`.
+> -   `options?: any` : publish options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_publish).
+>
+> example
+>
+>     queue.publish("ExampleMessageString");
+
+### queue.rpc <a name="rpc"></a>
+##### queue.rpc ( requestParameters: any): Promise<any>
+> Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
+>
+> parameters
+> -   `requestParameters: any` : the rpc parameters to be sent to the exchange. the following preprocessing takes place if it is a
+>   - *Buffer* : send the content as is (no preprocessing)
+>   - *string* : create a Buffer from the string and send that buffer
+>   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`
+> -   `routingKey?: string` : routing key for the message, defaults to `""`.
+>
+> result
+> -   `Promise<any>` : promise that resolves when the result is received
+>
+> example
+>
+>     queue.rpc("Parameters").then((result) => {
+>       console.log("Rpc result: " + result);
+>     });
+
+### queue.startConsumer <a name="startConsumer"></a>
+    queue.startConsumer ( onMessage: (msg: any, channel?: AmqpLib.Channel) => any,
+                          options?: Queue.StartConsumerOptions)
+                        : Promise<void>
+> Define the function that can process messages for this queue.
+> Only one consumer can be active per queue.
+> Under water it creates a consumerqueue with consumerQueueName that is bound to the queue, from which the messages are read.
+>
+> parameters
+> -   `onMessage: (msg: any, channel?: AmqpLib.Channel) => any` : function that processes the messages.
+> If the `rawMessage` option is set to true in the options, the 'raw' message, as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), is sent and the amqplib channel is passed as an extra parameter to allow acknowledgement of messages. Otherwise extra processing is done:
+>    - the raw message content is converted from a buffer to a string or Object and sent as the msg parameter.
+>    - if the raw message contains a 'replyTo' property, the result of the onMessage function is sent back to a queue with that name (used with rpc).
+> -   `options?: Queue.StartConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), an extra property `rawMessage` has been added to allow more low level message processing.
+>
+> result
+> -   `Promise<any>` : promise that resolves when the consumer is started
+>
+> example
+>
+>     // 'normal' consumer
+>     queue.startConsumer((msg) => {
+>         console.log(msg); // receives the processed content of the message sent
+>     });
+>
+>     // 'raw' message consumer example
+>     function rawConsumerFunction(msg, channel) {
+>         console.log(msg.content);
+>         console.log(msg.fields);
+>         console.log(msg.properties);
+>         channel.ack(msg);
+>     }
+>     queue.startConsumer(rawConsumerFunction, {rawMessage: true});
+>
+>     // rpc server
+>     queue.startConsumer((rpcParameters) => {
+>       return rpcParameters.value;
+>     });
+>     // rpc client
+>     var param = {
+>       name: "test",
+>       value: "This is a test!"
+>     }
+>     queue.rpc(param).then((result) => {
+>       console.log(result); // should result in 'This is a test!'
+>     }
+
+### queue.stopConsumer <a name="stopConsumer"></a>
+    queue.stopConsumer (): Promise<void>
+> Stops the consumer function and deletes the queue and binding created in startConsumer.
+>
+> result
+> -   `Promise<any>` : promise that resolves when the consumer is stopped
+>
+> example
+>
+>     queue.stopConsumer();
+
+### queue.initialized <a name="initialized"></a>
+    queue.initialized: Promise<Queue.InitializeResult>
+> indicates whether the queue initialization is resolved (or rejected)
+>
+> example
+>
+>     queue.initialized.then((result) => {
+>         console.log("Queue initialized!");
+>         console.log("Queue name", result.name);
+>         console.log("Queue messageCount", result.messageCount);
+>         console.log("Queue consumerCount", result.consumerCount);
+>         // stuff to do
+>     }
+>     queue.initialized.catch(() => {
+>         // something went wrong
+>     }
