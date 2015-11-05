@@ -1,0 +1,8 @@
+- [Home](Home)
+- [What's New](What's New)
+- [Roadmap](Roadmap)
+- [Building the Library](Building the Library)
+- [API Reference](API Reference)
+  - [Connection class](Connection class)
+  - [Exchange class](Exchange class)
+  - [Queue class](Queue class)
