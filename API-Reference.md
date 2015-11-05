@@ -4,7 +4,7 @@ The connection class defines the connection with the AMQP server.
 
 ### methods
 
-- [constructor](API Reference: Connection#constructor)
+- [constructor](API Reference/Connection#constructor)
 - [close](API Reference: Connection#close)
 - [declareExchange](API Reference: Connection#declareExchange)
 - [declareQueue](API Reference: Connection#declareQueue)
