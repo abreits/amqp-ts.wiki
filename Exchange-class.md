@@ -4,7 +4,7 @@ The Exchange class defines an AMQP exchange. Normally only created from within a
 
 ## Contains
 
-methods
+##### methods
 
 - [constructor](#constructor)
 - [delete](#delete)
@@ -17,7 +17,7 @@ methods
 - [startConsumer](#startConsumer)
 - [stopConsumer](#stopConsumer)
 
-properties
+##### properties
 
 - [initialized](#initialized)
 
@@ -32,13 +32,13 @@ A detailed reference explaining the meaning and use of each method and property.
                   options?: Exchange.DeclarationOptions)
 > Creates an exchange for a connection. Normally only called from within a connection with `declareExchange()`.
 >
-> parameters
+> ##### parameters
 > -   `connection: Connection` : Connection this exchange is declared for
 > -   `name: string` : exchange name.
 > -   `type?: string` : exchange type, a  valid AMQP exchange type name.
 > -   `options?: Exchange.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertExchange).
 >
-> example
+> ##### example
 >
 >     // normally not used directly, but from a connection
 >     connection.declareExchange("exchangeName", "amq.topic", {durable: false});
@@ -49,10 +49,10 @@ A detailed reference explaining the meaning and use of each method and property.
     exchange.delete (): Promise<void>
 > Delete the exchange
 >
-> result
+> ##### result
 > -   `Promise<void>` : promise that resolves when the exchange is deleted (or an error has occurred).
 >
-> example
+> ##### example
 >
 >     exchange.delete().then(() => {
 >         // do things when the exchange is deleted
@@ -62,10 +62,10 @@ A detailed reference explaining the meaning and use of each method and property.
     exchange.close (): Promise<void>
 > Close the exchange only in amqp-ts, does not delete a persistent exchange
 >
-> result
+> ##### result
 > -   `Promise<void>` : promise that resolves when the exchange is closed (or an error has occurred).
 >
-> example
+> ##### example
 >
 >     exchange.delete().then(() => {
 >         // do things when the exchange is deleted
@@ -78,15 +78,15 @@ A detailed reference explaining the meaning and use of each method and property.
                   : Promise<void>
 > Bind this exchange to another exchange (RabbitMQ extension).
 >
-> parameters
+> ##### parameters
 > -   `source: Exchange` : source exchange this exchange is connected to.
 > -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
 > -   `args?: any` : object containing extra arguments that may be required for the particular exchange type
 >
-> result
+> ##### result
 > -   `Promise<Binding>` : promise that resolves when the binding is initialized
 >
-> example
+> ##### example
 >
 >     // normal use
 >     destExchange.bind(sourceExchange);
@@ -103,15 +103,15 @@ A detailed reference explaining the meaning and use of each method and property.
                     : Promise<void>
 > Remove binding.
 >
-> parameters
+> ##### parameters
 > -   `source: Exchange` : source exchange this exchange is connected to.
 > -   `pattern?: string` : pattern that defines which messages will be received, defaults to `""`.
 > -   `args?: any` : object containing extra arguments that may be required for the particular exchange type
 >
-> result
+> ##### result
 > -   `Promise<Binding>` : promise that resolves when the binding is removed
 >
-> example
+> ##### example
 >
 >     destExchange.unbind(sourceExchange).then(() => {
 >         // do things when the binding is removed
@@ -124,7 +124,7 @@ A detailed reference explaining the meaning and use of each method and property.
                      : void
 > Publish a message to an exchange
 >
-> parameters
+> ##### parameters
 > -   `content: any` : the content to be sent to the exchange. the following preprocessing takes place if it is a
 >   - *Buffer* : send the content as is (no preprocessing)
 >   - *string* : create a Buffer from the string and send that buffer
@@ -132,7 +132,7 @@ A detailed reference explaining the meaning and use of each method and property.
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 > -   `options?: any` : publish options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_publish).
 >
-> example
+> ##### example
 >
 >     exchange.publish("ExampleMessageString");
 
@@ -142,17 +142,17 @@ A detailed reference explaining the meaning and use of each method and property.
                  : Promise<any>
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call
 >
-> parameters
+> ##### parameters
 > -   `requestParameters: any` : the rpc parameters to be sent to the exchange. the following preprocessing takes place if it is a
 >   - *Buffer* : send the content as is (no preprocessing)
 >   - *string* : create a Buffer from the string and send that buffer
 >   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the result is received
 >
-> example
+> ##### example
 >
 >     exchange.rpc("Parameters").then((result) => {
 >       console.log("Rpc result: " + result);
@@ -171,15 +171,15 @@ A detailed reference explaining the meaning and use of each method and property.
 > Only one consumer can be active per exchange.
 > Under water it creates a consumerqueue with consumerQueueName that is bound to the exchange, from which the messages are read.
 >
-> parameters
+> ##### parameters
 > -   `onMessage: (msg: any, channel?: AmqpLib.Channel) => any` : function that processes the messages.
 > -   `options?: Queue.StartConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume).
 > An extra property `rawMessage` has been added to allow more low level message processing, see [queue.startConsumer](Queue class#startConsumer) for more details.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the consumer is started
 >
-> example
+> ##### example
 >
 >     exchange.startConsumer((msg) => {
 >         console.log(msg);
@@ -189,10 +189,10 @@ A detailed reference explaining the meaning and use of each method and property.
     exchange.stopConsumer (): Promise<void>
 > Stops the consumer function and deletes the queue and binding created in startConsumer.
 >
-> result
+> ##### result
 > -   `Promise<any>` : promise that resolves when the consumer is stopped
 >
-> example
+> ##### example
 >
 >     exchange.stopConsumer();
 
@@ -200,7 +200,7 @@ A detailed reference explaining the meaning and use of each method and property.
     exchange.initialized: Promise<Exchange.InitializeResult>
 > indicates whether the exchange initialization is resolved (or rejected)
 >
-> example
+> ##### example
 >
 >     exchange.initialized.then((result) => {
 >         console.log("Exchange initialized: " + result.exchange);
