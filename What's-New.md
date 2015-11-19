@@ -1,6 +1,11 @@
 What's new    <a name="whatsnew"></a>
 ----------
 
+### version 0.10.4
+ - added amqp-ts examples for the [RabbitMQ tutorials](https://www.rabbitmq.com/getstarted.html)
+ - fixed a bug in the queue.rpc
+ - fixed documentation errors
+
 ### version 0.10.3
  - Moved the documentation to the wiki,only the 'Overview', 'What's new' and 'Roadmap' stay in the readme.md for npmjs and GitHub.
  - Improved the documentation
