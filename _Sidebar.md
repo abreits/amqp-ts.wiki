@@ -1,6 +1,7 @@
 - [Home](Home)
 - [What's New](What's New)
 - [Roadmap](Roadmap)
+- [Logging](Logging)
 - [Building the Library](Building the Library)
 - [API Reference](API Reference)
   - [Connection class](Connection class)
