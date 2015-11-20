@@ -33,3 +33,5 @@ The amqp-ts API uses the following 3 classes:
 - [startConsumer](Queue class#startConsumer)
 - [stopConsumer](Queue class#stopConsumer)
 - [initialized](Queue class#initialized)
+
+##### [log variable](Logging)

@@ -1,4 +1,4 @@
-# Connection class <a name="top"></a>
+# Connection class
 
 The connection class defines the connection with the AMQP server.
 

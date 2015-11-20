@@ -1,4 +1,4 @@
-# [Queue class](Queue class)
+# Queue class
 
 The Queue class defines an AMQP queue. Normally only created from within a connection with `declareQueue()`.
 
