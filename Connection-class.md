@@ -55,6 +55,8 @@ A detailed reference explaining the meaning and use of each method and property.
                                  options?: Exchange.DeclarationOptions)
                                : Exchange
 > Connect to the exchange on the server and create it if it does not already exist.
+> If an exchange with the same name is already declared for this connection,
+> the already declared exchange instance is returned and type and options parameters are ignored.
 >
 > ##### parameters
 > -   `name: string` : exchange name.
@@ -74,6 +76,8 @@ A detailed reference explaining the meaning and use of each method and property.
                               options?: Queue.DeclarationOptions)
                             : Queue
 > Connect to the queue on the server and create it if it does not already exist.
+> If a queue with the same name is already declared for this connection,
+> the already declared queue instance is returned and type and options parameters are ignored.
 >
 > ##### parameters
 > -   `name: string` : queue name.
@@ -86,6 +90,36 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 >     connection.declareQueue("queueName", {durable: false});
 
+
+### connection.declareTopology <a name"declareTopology"></a>
+    connection.declareTopology (topology: Connection.Topology): Promise<void>
+> Declare a topology, consisting of zero or more Exchanges, Queues and Bindings.
+>
+> ##### result
+> -   `Promise<any>` : promise that resolves when all declared exchanges, queues and bindings for the topology are resolved.
+>
+> ##### example
+>
+>     var topology = {
+>       exchanges: [
+>         {name: "exchange1", type: "direct", options: {durable: false}},
+>         {name: "exchange2"}
+>       ],
+>       queues: [
+>         {name: "queue1", options: {messageTtl: 60000}},
+>         {name: "queue2"}
+>       ],
+>       bindings: [
+>         {source: "exchange1", queue: "queue1", pattern: "debug", args: {}},
+>         {source: "exchange1", exchange: "exchange2", pattern: "error"},
+>         {source: "exchange2", queue: "queue2"}
+>       ]
+>     };
+>
+>     connection.declareTopology(topology).then() => {
+>       // do things when everything is in place
+>     }
+>
 
 ### connection.completeConfiguration <a name="completeConfiguration"></a>
     connection.completeConfiguration (): Promise<void>
