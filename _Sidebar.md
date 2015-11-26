@@ -5,5 +5,6 @@
 - [Building the Library](Building the Library)
 - [API Reference](API Reference)
   - [Connection class](Connection class)
+  - [Message class](Message class)
   - [Exchange class](Exchange class)
   - [Queue class](Queue class)

@@ -11,10 +11,12 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 - [close](#close)
 - [bind](#bind)
 - [unbind](#unbind)
-- [publish](#publish)
+- [send](#send)
 - [rpc](#rpc)
-- [startConsumer](#startConsumer)
+- [activateConsumer](#activateConsumer)
 - [stopConsumer](#stopConsumer)
+- [publish](#publish) *- deprecated, use [send](#send) instead!*
+- [startConsumer](#startConsumer) *- deprecated, use [activateConsumer](#activateConsumer) instead!*
 
 ##### properties
 
@@ -116,8 +118,8 @@ A detailed reference explaining the meaning and use of each method and property.
 >         // do things when the binding is removed
 >     });
 
-### queue.publish <a name="publish"></a>
-    queue.publish ( content: any,
+### queue.send <a name="send"></a>
+    queue.send ( content: any,
                     routingKey?: string,
                     options?: any)
                   : void
@@ -155,52 +157,54 @@ A detailed reference explaining the meaning and use of each method and property.
 >       console.log("Rpc result: " + result);
 >     });
 
-### queue.startConsumer <a name="startConsumer"></a>
-    queue.startConsumer ( onMessage: (msg: any, channel?: AmqpLib.Channel) => any,
-                          options?: Queue.StartConsumerOptions)
-                        : Promise<void>
-> Define the function that can process messages for this queue.
-> Only one consumer can be active per queue.
-> Under water it creates a consumerqueue with consumerQueueName that is bound to the queue, from which the messages are read.
+### exchange.activateConsumer <a name="activateConsumer"></a>
+```TypeScript
+exchange.activateConsumer ( onMessage: (msg: Message) => any,
+                            options?: Queue.ActivateConsumerOptions)
+                          : Promise<void>
+```
+> Define the function that can process messages for this exchange.
+> Only one consumer can be active per exchange.
+> Under water it creates a consumer queue with consumerQueueName that is bound to the exchange, from which the messages are read.
 >
 > ##### parameters
-> -   `onMessage: (msg: any, channel?: AmqpLib.Channel) => any` : function that processes the messages.
-> If the `rawMessage` option is set to true in the options, the 'raw' message, as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), is sent and the amqplib channel is passed as an extra parameter to allow acknowledgement of messages. Otherwise extra processing is done:
->    - the raw message content is converted from a buffer to a string or Object and sent as the msg parameter.
->    - if the raw message contains a 'replyTo' property, the result of the onMessage function is sent back to a queue with that name (used with rpc).
-> -   `options?: Queue.StartConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), an extra property `rawMessage` has been added to allow more low level message processing.
+> -   `onMessage: (msg: Message) => any` : function that processes the messages.
+> -   `options?: Queue.ActivateConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume).
 >
 > ##### result
 > -   `Promise<any>` : promise that resolves when the consumer is started
 >
 > ##### example
 >
->     // 'normal' consumer
->     queue.startConsumer((msg) => {
->         console.log(msg); // receives the processed content of the message sent
->     });
+> ```TypeScript
+> // 'simple' consumer
+> queue.activateConsumer((msg) => {
+>     console.log(msg.getContent()); // the preprocessed content of the message received
+> }, {noAck: true});
 >
->     // 'raw' message consumer example
->     function rawConsumerFunction(msg, channel) {
->         console.log(msg.content);
->         console.log(msg.fields);
->         console.log(msg.properties);
->         channel.ack(msg);
->     }
->     queue.startConsumer(rawConsumerFunction, {rawMessage: true});
+> // message consumer example
+> function consumerFunction(msg) {
+>     console.log(msg.getContent());
+>     console.log(msg.fields);
+>     console.log(msg.properties);
+>     msg.ack();
+> }
+> queue.activateConsumer(consumerFunction);
 >
->     // rpc server
->     queue.startConsumer((rpcParameters) => {
->       return rpcParameters.value;
->     });
->     // rpc client
->     var param = {
->       name: "test",
->       value: "This is a test!"
->     }
->     queue.rpc(param).then((result) => {
->       console.log(result); // should result in 'This is a test!'
->     }
+> // rpc server
+> queue.activateConsumer((msg) => {
+>     var rpcParameters = msg.getContent();
+>     return rpcParameters.value;
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result); // should result in 'This is a test!'
+> }
+> ```
 
 ### queue.stopConsumer <a name="stopConsumer"></a>
     queue.stopConsumer (): Promise<void>
@@ -229,3 +233,79 @@ A detailed reference explaining the meaning and use of each method and property.
 >     queue.initialized.catch((err) => {
 >         // something went wrong
 >     }
+
+## Deprecated methods and properties
+
+### queue.publish <a name="publish"></a> *- deprecated, use [send](#send) instead!*
+```TypeScript
+queue.publish ( content: any,
+                routingKey?: string,
+                options?: any)
+              : void
+```
+> Publish a message to an queue.
+>
+> ##### parameters
+> -   `content: any` : the content to be sent to the queue. the following preprocessing takes place if it is a:
+>   - *Buffer* : send the content as is (no preprocessing).
+>   - *string* : create a Buffer from the string and send that buffer.
+>   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`.
+> -   `routingKey?: string` : routing key for the message, defaults to `""`.
+> -   `options?: any` : publish options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_publish).
+>
+> ##### example
+>
+> ```TypeScript
+> queue.publish("ExampleMessageString");
+> ```
+
+### queue.startConsumer <a name="startConsumer"></a> *- deprecated, use [activateConsumer](#activateConsumer) instead!*
+```TypeScript
+queue.startConsumer ( onMessage: (msg: any, channel?: AmqpLib.Channel) => any,
+                      options?: Queue.StartConsumerOptions)
+                    : Promise<void>
+```
+> Define the function that can process messages for this queue.
+> Only one consumer can be active per queue.
+> Under water it creates a consumerqueue with consumerQueueName that is bound to the queue, from which the messages are read.
+>
+> ##### parameters
+> -   `onMessage: (msg: any, channel?: AmqpLib.Channel) => any` : function that processes the messages.
+> If the `rawMessage` option is set to true in the options, the 'raw' message, as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), is sent and the amqplib channel is passed as an extra parameter to allow acknowledgement of messages. Otherwise extra processing is done:
+>    - the raw message content is converted from a buffer to a string or Object and sent as the msg parameter.
+>    - if the raw message contains a 'replyTo' property, the result of the onMessage function is sent back to a queue with that name (used with rpc).
+> -   `options?: Queue.StartConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume), an extra property `rawMessage` has been added to allow more low level message processing.
+>
+> ##### result
+> -   `Promise<any>` : promise that resolves when the consumer is started
+>
+> ##### example
+>
+> ```TypeScript
+> // 'normal' consumer
+> queue.startConsumer((msg) => {
+>     console.log(msg); // receives the processed content of the message sent
+> });
+>
+> // 'raw' message consumer example
+> function rawConsumerFunction(msg, channel) {
+>     console.log(msg.content);
+>     console.log(msg.fields);
+>     console.log(msg.properties);
+>     channel.ack(msg);
+> }
+> queue.startConsumer(rawConsumerFunction, {rawMessage: true});
+>
+> // rpc server
+> queue.startConsumer((rpcParameters) => {
+>     return rpcParameters.value;
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result); // should result in 'This is a test!'
+> }
+> ```

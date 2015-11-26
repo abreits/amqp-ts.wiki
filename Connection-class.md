@@ -9,6 +9,7 @@ The connection class defines the connection with the AMQP server.
 - [close](#close)
 - [declareExchange](#declareExchange)
 - [declareQueue](#declareQueue)
+- [declareTopology](#declareTopology)
 - [completeConfiguration](#completeConfiguration)
 - [deleteConfiguration](#deleteConfiguration)
 
@@ -91,7 +92,7 @@ A detailed reference explaining the meaning and use of each method and property.
 >     connection.declareQueue("queueName", {durable: false});
 
 
-### connection.declareTopology <a name"declareTopology"></a>
+### connection.declareTopology <a name="declareTopology"></a>
     connection.declareTopology (topology: Connection.Topology): Promise<void>
 > Declare a topology, consisting of zero or more Exchanges, Queues and Bindings.
 >
