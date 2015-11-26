@@ -27,10 +27,12 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 A detailed reference explaining the meaning and use of each method and property.
 
 ### constructor <a name="constructor"></a>
-    constructor ( connection: Connection,
-                  name: string,
-                  type?: string,
-                  options?: Queue.StartConsumerOptions)
+```TypeScript
+constructor ( connection: Connection,
+              name: string,
+              type?: string,
+              options?: Queue.StartConsumerOptions)
+```
 > Creates an queue for a connection. Normally only called from within a connection with `declareQueue()`.
 >
 > ##### parameters
@@ -41,13 +43,17 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     // normally not used directly, but from a connection
->     connection.declareQueue("queueName", "amq.topic", {durable: false});
->     // calls internally
->     var queue = new Queue(connection, "queueName", "amq.topic", {durable: false});
+> ```TypeScript
+> // normally not used directly, but from a connection
+> connection.declareQueue("queueName", "amq.topic", {durable: false});
+> // calls internally
+> var queue = new Queue(connection, "queueName", "amq.topic", {durable: false});
+> ```
 
 ### queue.delete (): <a name="delete"></a>
-    queue.delete (): Promise<void>
+```TypeScript
+queue.delete (): Promise<void>
+```
 > Delete the queue
 >
 > ##### result
@@ -55,12 +61,16 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     queue.delete().then(() => {
->         // do things when the queue is deleted
->     });
+> ```TypeScript
+> queue.delete().then(() => {
+>     // do things when the queue is deleted
+> });
+> ```
 
 ### queue.close <a name="close"></a>
-    queue.close (): Promise<void>
+```TypeScript
+queue.close (): Promise<void>
+```
 > Close the queue only in amqp-ts, does not delete a persistent queue
 >
 > ##### result
@@ -68,15 +78,19 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     queue.delete().then(() => {
->         // do things when the queue is deleted
->     });
+> ```TypeScript
+> queue.delete().then(() => {
+>     // do things when the queue is deleted
+> });
+> ```
 
 ### queue.bind <a name="bind"></a>
-    queue.bind ( source: Exchange,
-                 pattern?: string,
-                 args?: any)
-               : Promise<void>
+```TypeScript
+queue.bind ( source: Exchange,
+              pattern?: string,
+              args?: any)
+            : Promise<void>
+```
 > Bind this queue to an exchange.
 >
 > ##### parameters
@@ -89,19 +103,23 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     // normal use
->     destQueue.bind(sourceExchange);
+> ```TypeScript
+> // normal use
+> destQueue.bind(sourceExchange);
 >
->     // less frequently used, but may be useful in certain situations
->     destQueue.bind(sourceExchange).then((binding) => {
->         // do things when the binding is initialized
->     });
+> // less frequently used, but may be useful in certain situations
+> destQueue.bind(sourceExchange).then((binding) => {
+>     // do things when the binding is initialized
+> });
+> ```
 
 ### queue.unbind <a name="unbind"></a>
-    queue.unbind ( source: Exchange,
-                   pattern?: string,
-                   args?: any)
-                 : Promise<void>
+```TypeScript
+queue.unbind ( source: Exchange,
+               pattern?: string,
+               args?: any)
+             : Promise<void>
+```
 > Remove binding.
 >
 > ##### parameters
@@ -114,15 +132,19 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     destQueue.unbind(sourceExchange).then(() => {
->         // do things when the binding is removed
->     });
+> ```TypeScript
+> destQueue.unbind(sourceExchange).then(() => {
+>     // do things when the binding is removed
+> });
+> ```
 
 ### queue.send <a name="send"></a>
-    queue.send ( content: any,
-                    routingKey?: string,
-                    options?: any)
-                  : void
+```TypeScript
+queue.send ( content: any,
+             routingKey?: string,
+             options?: any)
+           : void
+```
 > Publish a message to an queue.
 >
 > ##### parameters
@@ -135,10 +157,14 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
+> ```TypeScript
 >     queue.publish("ExampleMessageString");
+> ```
 
 ### queue.rpc <a name="rpc"></a>
-    queue.rpc ( requestParameters: any): Promise<any>
+```TypeScript
+queue.rpc ( requestParameters: any): Promise<any>
+```
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
 >
 > ##### parameters
@@ -153,9 +179,11 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     queue.rpc("Parameters").then((result) => {
->       console.log("Rpc result: " + result);
->     });
+> ```TypeScript
+> queue.rpc("Parameters").then((result) => {
+>     console.log("Rpc result: " + result);
+> });
+> ```
 
 ### exchange.activateConsumer <a name="activateConsumer"></a>
 ```TypeScript
@@ -207,7 +235,9 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 > ```
 
 ### queue.stopConsumer <a name="stopConsumer"></a>
-    queue.stopConsumer (): Promise<void>
+```TypeScript
+queue.stopConsumer (): Promise<void>
+```
 > Stops the consumer function and deletes the queue and binding created in startConsumer.
 >
 > ##### result
@@ -215,24 +245,30 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 >
 > ##### example
 >
->     queue.stopConsumer();
+> ```TypeScript
+> queue.stopConsumer();
+> ```
 
 ### queue.initialized <a name="initialized"></a>
-    queue.initialized: Promise<Queue.InitializeResult>
+```TypeScript
+queue.initialized: Promise<Queue.InitializeResult>
+```
 > indicates whether the queue initialization is resolved (or rejected)
 >
 > ##### example
 >
->     queue.initialized.then((result) => {
->         console.log("Queue initialized!");
->         console.log("Queue name", result.name);
->         console.log("Queue messageCount", result.messageCount);
->         console.log("Queue consumerCount", result.consumerCount);
->         // stuff to do
->     }
->     queue.initialized.catch((err) => {
->         // something went wrong
->     }
+> ```TypeScript
+> queue.initialized.then((result) => {
+>     console.log("Queue initialized!");
+>     console.log("Queue name", result.name);
+>     console.log("Queue messageCount", result.messageCount);
+>     console.log("Queue consumerCount", result.consumerCount);
+>     // stuff to do
+> }
+> queue.initialized.catch((err) => {
+>     // something went wrong
+> }
+> ```
 
 ## Deprecated methods and properties
 

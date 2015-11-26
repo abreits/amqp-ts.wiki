@@ -21,9 +21,11 @@ The connection class defines the connection with the AMQP server.
 A detailed reference explaining the meaning and use of each method and property.
 
 ### constructor <a name="constructor"></a>
-    constructor ( url?: string,
-                  socketOptions?: any,
-                  reconnectStrategy?: ReconnectStrategy)
+```TypeScript
+constructor ( url?: string,
+              socketOptions?: any,
+              reconnectStrategy?: ReconnectStrategy)
+```
 > Creates a new connection to an AMQP server
 >
 > ##### parameters
@@ -33,13 +35,17 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     import * as Amqp from "amqp-ts";
+> ```TypeScript
+> import * as Amqp from "amqp-ts";
 >
->     var connection = new Amqp.Connection("amqp://localhost?heartbeat=60");
+> var connection = new Amqp.Connection("amqp://localhost?heartbeat=60");
+> ```
 
 
 ### connection.close <a name="close"></a>
-    connection.close (): Promise<void>
+```TypeScript
+connection.close (): Promise<void>
+```
 > Closes the connection
 >
 > ##### result
@@ -47,14 +53,18 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     connection.close();
+> ```TypeScript
+> connection.close();
+> ```
 
 
 ### connection.declareExchange <a name="declareExchange"></a>
-    connection.declareExchange ( name: string,
-                                 type?: string,
-                                 options?: Exchange.DeclarationOptions)
-                               : Exchange
+```TypeScript
+connection.declareExchange ( name: string,
+                              type?: string,
+                              options?: Exchange.DeclarationOptions)
+                            : Exchange
+```
 > Connect to the exchange on the server and create it if it does not already exist.
 > If an exchange with the same name is already declared for this connection,
 > the already declared exchange instance is returned and type and options parameters are ignored.
@@ -69,13 +79,17 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     connection.declareExchange("exchangeName", "amq.topic", {durable: false});
+> ```TypeScript
+> connection.declareExchange("exchangeName", "amq.topic", {durable: false});
+> ```
 
 
 ### connection.declareQueue <a name="declareQueue"></a>
-    connection.declareQueue ( name: string,
-                              options?: Queue.DeclarationOptions)
-                            : Queue
+```TypeScript
+connection.declareQueue ( name: string,
+                          options?: Queue.DeclarationOptions)
+                        : Queue
+```
 > Connect to the queue on the server and create it if it does not already exist.
 > If a queue with the same name is already declared for this connection,
 > the already declared queue instance is returned and type and options parameters are ignored.
@@ -89,11 +103,15 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     connection.declareQueue("queueName", {durable: false});
+> ```TypeScript
+> connection.declareQueue("queueName", {durable: false});
+> ```
 
 
 ### connection.declareTopology <a name="declareTopology"></a>
-    connection.declareTopology (topology: Connection.Topology): Promise<void>
+```TypeScript
+connection.declareTopology (topology: Connection.Topology): Promise<void>
+```
 > Declare a topology, consisting of zero or more Exchanges, Queues and Bindings.
 >
 > ##### result
@@ -101,29 +119,33 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     var topology = {
->       exchanges: [
+> ```TypeScript
+> var topology = {
+>     exchanges: [
 >         {name: "exchange1", type: "direct", options: {durable: false}},
 >         {name: "exchange2"}
->       ],
->       queues: [
+>     ],
+>     queues: [
 >         {name: "queue1", options: {messageTtl: 60000}},
 >         {name: "queue2"}
->       ],
->       bindings: [
+>     ],
+>     bindings: [
 >         {source: "exchange1", queue: "queue1", pattern: "debug", args: {}},
 >         {source: "exchange1", exchange: "exchange2", pattern: "error"},
 >         {source: "exchange2", queue: "queue2"}
->       ]
->     };
+>     ]
+> };
 >
->     connection.declareTopology(topology).then() => {
->       // do things when everything is in place
->     }
+> connection.declareTopology(topology).then() => {
+>     // do things when everything is in place
+> }
+> ```
 >
 
 ### connection.completeConfiguration <a name="completeConfiguration"></a>
-    connection.completeConfiguration (): Promise<void>
+```TypeScript
+connection.completeConfiguration (): Promise<void>
+```
 > Makes sure every defined Exchange, Queue and Binding for this Connection is resolved.
 >
 > ##### result
@@ -131,13 +153,17 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     connection.completeConfiguration().then(() => {
->         // do things when everything is in place
->     });
+> ```TypeScript
+> connection.completeConfiguration().then(() => {
+>     // do things when everything is in place
+> });
+> ```
 
 
 ### connection.deleteConfiguration <a name="deleteConfiguration"></a>
-    connection.deleteConfiguration (): Promise<void>
+```TypeScript
+connection.deleteConfiguration (): Promise<void>
+```
 > Deletes every defined Exchange, Queue and Binding defined in this Connection.
 > <br>**warning:** this deletes the exchanges, queues and bindings from the AMQP server, even if they already existed before.
 >
@@ -147,21 +173,27 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
+> ```TypeScript
 >     connection.deleteConfiguration().then(() => {
 >         // everything we created has been removed from the server
 >         connection.close();
 >     });
+> ```
 
 
 ### connection.initialized <a name="initialized"></a>
-    connection.initialized: Promise<void>
+```TypeScript
+connection.initialized: Promise<void>
+```
 > indicates whether the connection initialization is resolved (or rejected)
 >
 > ##### example
 >
->     connection.initialized.then(() => {
->         // stuff to do
->     }
->     connection.initialized.catch((err) => {
->         // something went wrong
->     }
+> ```TypeScript
+> connection.initialized.then(() => {
+>     // stuff to do
+> }
+> connection.initialized.catch((err) => {
+>     // something went wrong
+> }
+> ```

@@ -28,10 +28,12 @@ The Exchange class defines an AMQP exchange. Normally only created from within a
 A detailed reference explaining the meaning and use of each method and property.
 
 ### constructor <a name="constructor"></a>
-    constructor ( connection: Connection,
-                  name: string,
-                  type?: string,
-                  options?: Exchange.DeclarationOptions)
+```TypeScript
+constructor ( connection: Connection,
+              name: string,
+              type?: string,
+              options?: Exchange.DeclarationOptions)
+```
 > Creates an exchange for a connection. Normally only called from within a connection with `declareExchange()`.
 >
 > ##### parameters
@@ -42,13 +44,17 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     // normally not used directly, but from a connection
->     connection.declareExchange("exchangeName", "amq.topic", {durable: false});
->     // calls internally
->     var exchange = new Exchange(connection, "exchangeName", "amq.topic", {durable: false});
+> ```TypeScript
+> // normally not used directly, but from a connection
+> connection.declareExchange("exchangeName", "amq.topic", {durable: false});
+> // calls internally
+> var exchange = new Exchange(connection, "exchangeName", "amq.topic", {durable: false});
+> ```
 
 ### exchange.delete <a name="delete"></a>
-    exchange.delete (): Promise<void>
+```TypeScript
+exchange.delete (): Promise<void>
+```
 > Delete the exchange
 >
 > ##### result
@@ -56,12 +62,16 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     exchange.delete().then(() => {
->         // do things when the exchange is deleted
->     });
+> ```TypeScript
+> exchange.delete().then(() => {
+>     // do things when the exchange is deleted
+> });
+> ```
 
 ### exchange.close <a name="close"></a>
-    exchange.close (): Promise<void>
+```TypeScript
+exchange.close (): Promise<void>
+```
 > Close the exchange only in amqp-ts, does not delete a persistent exchange
 >
 > ##### result
@@ -69,15 +79,19 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     exchange.delete().then(() => {
->         // do things when the exchange is deleted
->     });
+> ```TypeScript
+> exchange.delete().then(() => {
+>     // do things when the exchange is deleted
+> });
+> ```
 
 ### exchange.bind <a name="bind"></a>
-    exchange.bind ( source: Exchange,
-                    pattern?: string,
-                    args?: any)
-                  : Promise<void>
+```TypeScript
+exchange.bind ( source: Exchange,
+                pattern?: string,
+                args?: any)
+              : Promise<void>
+```
 > Bind this exchange to another exchange (RabbitMQ extension).
 >
 > ##### parameters
@@ -90,19 +104,23 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     // normal use
->     destExchange.bind(sourceExchange);
+> ```TypeScript
+> // normal use
+> destExchange.bind(sourceExchange);
 >
->     // less frequently used, but may be useful in certain situations
->     destExchange.bind(sourceExchange).then((binding) => {
->         // do things when the binding is initialized
->     });
+> // less frequently used, but may be useful in certain situations
+> destExchange.bind(sourceExchange).then((binding) => {
+>     // do things when the binding is initialized
+> });
+> ```
 
 ### exchange.unbind <a name="unbind"></a>
-    exchange.unbind ( source: Exchange,
-                      pattern?: string,
-                      args?: any)
-                    : Promise<void>
+```TypeScript
+exchange.unbind ( source: Exchange,
+                  pattern?: string,
+                  args?: any)
+                : Promise<void>
+```
 > Remove binding.
 >
 > ##### parameters
@@ -115,14 +133,18 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     destExchange.unbind(sourceExchange).then(() => {
->         // do things when the binding is removed
->     });
+> ```TypeScript
+> destExchange.unbind(sourceExchange).then(() => {
+>     // do things when the binding is removed
+> });
+> ```
 
 ### exchange.send <a name="send"></a>
-    exchange.send ( message: Message,
-                    routingKey?: string)
-                  : void
+```TypeScript
+exchange.send ( message: Message,
+                routingKey?: string)
+              : void
+```
 >
 > ##### parameters
 > -   `message: Message` : the [message](Message class) to be sent to the exchange.
@@ -131,13 +153,18 @@ A detailed reference explaining the meaning and use of each method and property.
 > ##### example
 >
 > ```TypeScript
-> exchange.publish("ExampleMessageString");
+> import * as Amqp from "amqp-ts";
+>
+> var message = new Amqp.Message("ExampleMessageString");
+> exchange.send(message);
 > ```
 
 ### exchange.rpc <a name="rpc"></a>
-### exchange.rpc ( requestParameters: any,
-                   routingKey = "")
-                 : Promise<any>
+```TypeScript
+exchange.rpc ( requestParameters: any,
+                routingKey = "")
+              : Promise<any>
+```
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call
 >
 > ##### parameters
@@ -152,12 +179,16 @@ A detailed reference explaining the meaning and use of each method and property.
 >
 > ##### example
 >
->     exchange.rpc("Parameters").then((result) => {
->       console.log("Rpc result: " + result);
->     });
+> ```TypeScript
+> exchange.rpc("Parameters").then((result) => {
+>     console.log("Rpc result: " + result);
+> });
+> ```
 
 ### exchange.consumerQueueName <a name="consumerQueueName"></a>
-    exchange.consumerQueueName (): string
+```TypeScript
+exchange.consumerQueueName (): string
+```
 > Returns a meaningfull unique name for the default consumer queue of the exchange.
 > The default unique names generated by RabbitMQ are rather cryptic for an administrator, this can help.
 
@@ -187,7 +218,9 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 > ```
 
 ### exchange.stopConsumer <a name="stopConsumer"></a>
-    exchange.stopConsumer (): Promise<void>
+```TypeScript
+exchange.stopConsumer (): Promise<void>
+```
 > Stops the consumer function and deletes the queue and binding created in startConsumer.
 >
 > ##### result
@@ -195,21 +228,27 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 >
 > ##### example
 >
->     exchange.stopConsumer();
+> ```TypeScript
+> exchange.stopConsumer();
+> ```
 
 ### exchange.initialized: <a name="initialized"></a>
-    exchange.initialized: Promise<Exchange.InitializeResult>
+```TypeScript
+exchange.initialized: Promise<Exchange.InitializeResult>
+```
 > indicates whether the exchange initialization is resolved (or rejected)
 >
 > ##### example
 >
->     exchange.initialized.then((result) => {
->         console.log("Exchange initialized: " + result.exchange);
->         // stuff to do
->     }
->     exchange.initialized.catch((err) => {
->         // something went wrong
->     }
+> ```TypeScript
+> exchange.initialized.then((result) => {
+>     console.log("Exchange initialized: " + result.exchange);
+>     // stuff to do
+> }
+> exchange.initialized.catch((err) => {
+>     // something went wrong
+> }
+> ```
 
 ## Deprecated methods and properties
 
