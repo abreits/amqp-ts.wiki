@@ -1,8 +1,9 @@
 What's new    <a name="whatsnew"></a>
 ----------
 ### version 0.14.0
- - changed the return type of [exchange.rpc](https://github.com/abreits/amqp-ts/wiki/Exchange class#rpc) and [queue.rpc](https://github.com/abreits/amqp-ts/wiki/Queue class#rpc) to [Message](https://github.com/abreits/amqp-ts/wiki/Message class)
+ - changed the return type of [exchange.rpc](https://github.com/abreits/amqp-ts/wiki/Exchange class#rpc) and [queue.rpc](https://github.com/abreits/amqp-ts/wiki/Queue class#rpc) from 'Promise < any >' to 'Promise < [Message](https://github.com/abreits/amqp-ts/wiki/Message class) >'
  - added the option to return a Message in [exchange.activateConsumer](https://github.com/abreits/amqp-ts/wiki/Exchange class#activateConsumer) and [queue.activateConsumer](https://github.com/abreits/amqp-ts/wiki/Queue class#activateConsumer)
+ - updated the [amqp-ts Wiki](https://github.com/abreits/amqp-ts/wiki) API documentation
 
 ### version 0.13.0
  - skipped to avoid bad luck :)
