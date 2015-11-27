@@ -163,9 +163,10 @@ exchange.send ( message: Message,
 ```TypeScript
 exchange.rpc ( requestParameters: any,
                 routingKey = "")
-              : Promise<any>
+              : Promise<Message>
 ```
-> Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call
+> Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
+> *The return type of this method has changed in version 0.14. It now returns the full message object instead of just the processed message content.*
 >
 > ##### parameters
 > -   `requestParameters: any` : the rpc parameters to be sent to the exchange. the following preprocessing takes place if it is a
@@ -175,13 +176,13 @@ exchange.rpc ( requestParameters: any,
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 >
 > ##### result
-> -   `Promise<any>` : promise that resolves when the result is received
+> -   `Promise<Message>` : promise that resolves when the result is received
 >
 > ##### example
 >
 > ```TypeScript
 > exchange.rpc("Parameters").then((result) => {
->     console.log("Rpc result: " + result);
+>     console.log("Rpc result: " + result.getContent());
 > });
 > ```
 
@@ -212,9 +213,47 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 > ##### example
 >
 > ```TypeScript
-> exchange.activateConsumer((msg) => {
+> // 'simple' consumer
+> queue.activateConsumer((msg) => {
+>     console.log(msg.getContent()); // the preprocessed content of the message received
+> }, {noAck: true});
+>
+> // message consumer example
+> function consumerFunction(msg) {
 >     console.log(msg.getContent());
-> };
+>     console.log(msg.fields);
+>     console.log(msg.properties);
+>     msg.ack();
+> }
+> queue.activateConsumer(consumerFunction);
+>
+> // simple rpc server
+> queue.activateConsumer((msg) => {
+>     var rpcParameters = msg.getContent();
+>     return rpcParameters.value;
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result.getContent()); // should result in 'This is a test!'
+> }
+>
+> // rpc server that returns a Message
+> queue.activateConsumer((msg) => {
+>     var rpcParameters = msg.getContent();
+>     return new Amqp.Message(rpcParameters.value, {});
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result.getContent()); // should result in 'This is a test!'
+> }
 > ```
 
 ### exchange.stopConsumer <a name="stopConsumer"></a>

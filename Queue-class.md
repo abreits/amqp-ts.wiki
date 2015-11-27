@@ -163,9 +163,10 @@ queue.send ( content: any,
 
 ### queue.rpc <a name="rpc"></a>
 ```TypeScript
-queue.rpc ( requestParameters: any): Promise<any>
+queue.rpc ( requestParameters: any): Promise<Message>
 ```
 > Execute a [RabbitMQ 'direct reply-to'](https://www.rabbitmq.com/direct-reply-to.html) remote procedure call.
+> *The return type of this method has changed in version 0.14. It now returns the full message object instead of just the processed message content.*
 >
 > ##### parameters
 > -   `requestParameters: any` : the rpc parameters to be sent to the exchange. the following preprocessing takes place if it is a
@@ -175,25 +176,24 @@ queue.rpc ( requestParameters: any): Promise<any>
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
 >
 > ##### result
-> -   `Promise<any>` : promise that resolves when the result is received
+> -   `Promise<Message>` : promise that resolves when the result is received
 >
 > ##### example
 >
 > ```TypeScript
 > queue.rpc("Parameters").then((result) => {
->     console.log("Rpc result: " + result);
+>     console.log("Rpc result: " + result.getContent());
 > });
 > ```
 
-### exchange.activateConsumer <a name="activateConsumer"></a>
+### queue.activateConsumer <a name="activateConsumer"></a>
 ```TypeScript
-exchange.activateConsumer ( onMessage: (msg: Message) => any,
-                            options?: Queue.ActivateConsumerOptions)
-                          : Promise<void>
+queue.activateConsumer ( onMessage: (msg: Message) => any,
+                         options?: Queue.ActivateConsumerOptions)
+                       : Promise<void>
 ```
-> Define the function that can process messages for this exchange.
-> Only one consumer can be active per exchange.
-> Under water it creates a consumer queue with consumerQueueName that is bound to the exchange, from which the messages are read.
+> Define the function that can process messages for this queue.
+> Only one consumer can be active per queue.
 >
 > ##### parameters
 > -   `onMessage: (msg: Message) => any` : function that processes the messages.
@@ -219,7 +219,7 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 > }
 > queue.activateConsumer(consumerFunction);
 >
-> // rpc server
+> // simple rpc server
 > queue.activateConsumer((msg) => {
 >     var rpcParameters = msg.getContent();
 >     return rpcParameters.value;
@@ -230,7 +230,21 @@ exchange.activateConsumer ( onMessage: (msg: Message) => any,
 >     value: "This is a test!"
 > }
 > queue.rpc(param).then((result) => {
->     console.log(result); // should result in 'This is a test!'
+>     console.log(result.getContent()); // should result in 'This is a test!'
+> }
+>
+> // rpc server that returns a Message
+> queue.activateConsumer((msg) => {
+>     var rpcParameters = msg.getContent();
+>     return new Amqp.Message(rpcParameters.value, {});
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result.getContent()); // should result in 'This is a test!'
 > }
 > ```
 
