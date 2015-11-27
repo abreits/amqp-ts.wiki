@@ -61,9 +61,9 @@ connection.close (): Promise<void>
 ### connection.declareExchange <a name="declareExchange"></a>
 ```TypeScript
 connection.declareExchange ( name: string,
-                              type?: string,
-                              options?: Exchange.DeclarationOptions)
-                            : Exchange
+                             type?: string,
+                             options?: Exchange.DeclarationOptions)
+                           : Exchange
 ```
 > Connect to the exchange on the server and create it if it does not already exist.
 > If an exchange with the same name is already declared for this connection,
