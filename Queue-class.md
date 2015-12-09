@@ -140,25 +140,22 @@ queue.unbind ( source: Exchange,
 
 ### queue.send <a name="send"></a>
 ```TypeScript
-queue.send ( content: any,
-             routingKey?: string,
-             options?: any)
+queue.send ( message: Message,
+             routingKey?: string)
            : void
 ```
-> Publish a message to an queue.
 >
 > ##### parameters
-> -   `content: any` : the content to be sent to the queue. the following preprocessing takes place if it is a:
->   - *Buffer* : send the content as is (no preprocessing).
->   - *string* : create a Buffer from the string and send that buffer.
->   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`.
+> -   `message: Message` : the [message](Message class) to be sent to the queue.
 > -   `routingKey?: string` : routing key for the message, defaults to `""`.
-> -   `options?: any` : publish options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_publish).
 >
 > ##### example
 >
 > ```TypeScript
->     queue.publish("ExampleMessageString");
+> import * as Amqp from "amqp-ts";
+>
+> var message = new Amqp.Message("ExampleMessageString");
+> queue.send(message);
 > ```
 
 ### queue.rpc <a name="rpc"></a>
