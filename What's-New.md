@@ -1,5 +1,8 @@
 What's new    <a name="whatsnew"></a>
 ----------
+### version 0.14.2
+ - multiple calls of `exchange.close`, `exchange.delete`, `queue.close` and `queue.delete` return the same promise (and are thereby executed only once)
+
 ### version 0.14.1
  - added extra promise rejection handling for `exchange.close`, `exchange.delete`, `queue.close` and `queue.delete`
 
