@@ -148,20 +148,20 @@ message.reject (requeue?: boolean)
 >     }
 > });
 
-### queue.content <a name="content"></a>
+### message.content <a name="content"></a>
 ```TypeScript
-queue.content: Buffer
+message.content: Buffer
 ```
 > Buffer that contains the content of the message that is sent or received.
 
-### queue.fields <a name="fields"></a>
+### message.fields <a name="fields"></a>
 ```TypeScript
-queue.fields: any
+message.fields: any
 ```
 > Structure that contains the fields of the message that is received.
 
-### queue.properties <a name="properties"></a>
+### message.properties <a name="properties"></a>
 ```TypeScript
-queue.properties: any
+message.properties: any
 ```
 > Structure that contains the properties of the message that is received or the options of the message that will be sent.
