@@ -47,6 +47,8 @@ The amqp-ts API uses the following 3 classes:
 - [rpc](Queue class#rpc)
 - [activateConsumer](Queue class#activateConsumer)
 - [stopConsumer](Queue class#stopConsumer)
+- [prefetch](Queue class##prefetch)
+- [recover](Queue class##recover)
 - [initialized](Queue class#initialized)
 - [publish](Queue class#publish) Deprecated, use [send](Queue class#send) instead!
 - [startConsumer](Queue class#startConsumer) Deprecated, use [activateConsumer](Queue class#activateConsumer) instead!

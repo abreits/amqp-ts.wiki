@@ -1,5 +1,10 @@
 What's new    <a name="whatsnew"></a>
 ----------
+### version 1.0.0
+ - updated typescript definition file management from [tsd](https://github.com/DefinitelyTyped/tsd) to [typings](https://github.com/typings/typings)
+ - added [queue.prefetch](https://github.com/abreits/amqp-ts/wiki/Queue class#prefetch) and [queue.recover](https://github.com/abreits/amqp-ts/wiki/Queue class#recover) methods
+ - updated to version 1.0 (finally)
+
 ### version 0.14.2
  - multiple calls of `exchange.close`, `exchange.delete`, `queue.close` and `queue.delete` return the same promise (and are thereby executed only once)
 

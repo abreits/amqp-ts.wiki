@@ -15,6 +15,8 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 - [rpc](#rpc)
 - [activateConsumer](#activateConsumer)
 - [stopConsumer](#stopConsumer)
+- [prefetch](#prefetch)
+- [recover](#recover)
 - [publish](#publish) *- deprecated, use [send](#send) instead!*
 - [startConsumer](#startConsumer) *- deprecated, use [activateConsumer](#activateConsumer) instead!*
 
@@ -258,6 +260,36 @@ queue.stopConsumer (): Promise<void>
 >
 > ```TypeScript
 > queue.stopConsumer();
+> ```
+
+### queue.prefetch <a name="prefetch"></a>
+```TypeScript
+queue.prefetch (count: number): void
+```
+> Set the prefetch count for this queue. The count given is the maximum number of messages
+> sent to the queue that can be awaiting acknowledgement. Once there are count messages outstanding,
+> the server will not send more messages until one or more have been acknowledged.
+>
+>
+> ##### example
+>
+> ```TypeScript
+> queue.prefetch(50);
+> ```
+
+### queue.recover <a name="recover"></a>
+```TypeScript
+queue.recover (): Promise<void>
+```
+> Requeue unacknowledged messages on this channel.
+>
+> ##### result
+> -   `Promise<void>` : promise that resolves when all messages are requeued.
+>
+> ##### example
+>
+> ```TypeScript
+> queue.recover();
 > ```
 
 ### queue.initialized <a name="initialized"></a>
