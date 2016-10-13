@@ -23,6 +23,7 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 ##### properties
 
 - [initialized](Queue class#initialized)
+- [name](#name)
 
 ## Detailed reference
 
@@ -312,6 +313,12 @@ queue.initialized: Promise<Queue.InitializeResult>
 >     // something went wrong
 > }
 > ```
+
+### queue.name: <a name="name"></a>
+```TypeScript
+queue.name: string
+```
+> name of the queue (read only)
 
 ## Deprecated methods and properties
 

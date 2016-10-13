@@ -22,6 +22,8 @@ The Exchange class defines an AMQP exchange. Normally only created from within a
 ##### properties
 
 - [initialized](#initialized)
+- [name](#name)
+- [type](#type)
 
 ## Detailed reference
 
@@ -288,6 +290,19 @@ exchange.initialized: Promise<Exchange.InitializeResult>
 >     // something went wrong
 > }
 > ```
+
+### exchange.name: <a name="name"></a>
+```TypeScript
+exchange.name: string
+```
+> name of the exchange (read only)
+
+### exchange.type: <a name="type"></a>
+```TypeScript
+exchange.type: string
+```
+> type of the exchange (read only)
+
 
 ## Deprecated methods and properties
 
