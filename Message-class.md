@@ -106,13 +106,14 @@ message.ack (allUpTo?: boolean)
 >     msg.ack();
 > });
 
-### message.nack <a name="ack"></a>
+### message.nack <a name="nack"></a>
 ```TypeScript
-message.nack (requeue?: boolean)
+message.nack (allUpTo?: boolean, requeue?: boolean)
 ```
 > Does explicitly not acknowledge the message. Only works inside consumer function of [queue.activateConsumer](Queue class#activateConsumer) or [exchange.ActivateConsumer](Exchange class#activateConsumer).
 >
 > ##### parameters
+> -   `allUpTo?: boolean` : nacks all messages upto this one, defaults to `false`.
 > -   `requeue?: boolean` : requeue the nacked message, defaults to `true`.
 >
 > ##### example
