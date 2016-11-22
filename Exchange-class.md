@@ -43,6 +43,7 @@ constructor ( connection: Connection,
 > -   `name: string` : exchange name.
 > -   `type?: string` : exchange type, a  valid AMQP exchange type name.
 > -   `options?: Exchange.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertExchange).
+>     An extra exchange option has been added in v1.3: `noCreate`, this connects to an already existing AMQP exchange `name`, ignoring the exchange type and all other declaration options.
 >
 > ##### example
 >
@@ -51,6 +52,8 @@ constructor ( connection: Connection,
 > connection.declareExchange("exchangeName", "amq.topic", {durable: false});
 > // calls internally
 > var exchange = new Exchange(connection, "exchangeName", "amq.topic", {durable: false});
+> // expect an existing exchange
+> connection.declareExchange("existingExchangeName", "", {noCreate: true});
 > ```
 
 ### exchange.delete <a name="delete"></a>

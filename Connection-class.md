@@ -73,6 +73,7 @@ connection.declareExchange ( name: string,
 > -   `name: string` : exchange name.
 > -   `type?: string` : exchange type, a  valid AMQP exchange type name.
 > -   `options?: Exchange.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertExchange).
+>     An extra exchange declaration option has been added in v1.3: `noCreate`, this connects to an already existing AMQP exchange `name`, ignoring the exchange type and all other declaration options.
 >
 > ##### result
 > -   `Exchange` : the declared exchange.
@@ -81,6 +82,8 @@ connection.declareExchange ( name: string,
 >
 > ```TypeScript
 > connection.declareExchange("exchangeName", "amq.topic", {durable: false});
+> // expect an existing exchange
+> connection.declareExchange("existingExchangeName", "", {noCreate: true});
 > ```
 
 
@@ -97,6 +100,7 @@ connection.declareQueue ( name: string,
 > ##### parameters
 > -   `name: string` : queue name.
 > -   `options?: Queue.DeclarationOptions` : exchange options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue).
+>     An extra queue declaration option has been added in v1.3: `noCreate`, this connects to an already existing AMQP queue `name`, ignoring all other declaration options.
 >
 > ##### result
 > -   `Queue` : the declared queue.
@@ -105,6 +109,8 @@ connection.declareQueue ( name: string,
 >
 > ```TypeScript
 > connection.declareQueue("queueName", {durable: false});
+> // expect an existing queue
+> connection.declareQueue("existingQueueName", {noCreate: true});
 > ```
 
 

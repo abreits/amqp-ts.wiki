@@ -41,16 +41,18 @@ constructor ( connection: Connection,
 > ##### parameters
 > -   `connection: Connection` : Connection this queue is declared for
 > -   `name: string` : queue name.
-> -   `type?: string` : queue type, a  valid AMQP queue type name.
 > -   `options?: Queue.StartConsumerOptions` : queue options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_assertQueue).
+>     An extra queue declaration option has been added in v1.3: `noCreate`, this connects to an already existing AMQP queue `name`, ignoring all other declaration options.
 >
 > ##### example
 >
 > ```TypeScript
 > // normally not used directly, but from a connection
-> connection.declareQueue("queueName", "amq.topic", {durable: false});
+> connection.declareQueue("queueName", {durable: false});
 > // calls internally
-> var queue = new Queue(connection, "queueName", "amq.topic", {durable: false});
+> var queue = new Queue(connection, "queueName", {durable: false});
+> // expect an existing queue
+> connection.declareQueue("existingQueueName", {noCreate: true});
 > ```
 
 ### queue.delete (): <a name="delete"></a>

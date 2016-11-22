@@ -32,7 +32,7 @@ It is the preferred way to deal with sending and receiving messages.
 
 ### Current status
 
-This is a work in progress, currently in a late beta state.
+The library is considered production ready.
 
 It does depend on the following npm libraries:
 - [amqplib](http://www.squaremobius.net/amqp.node/)
