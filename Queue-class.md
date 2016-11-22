@@ -199,6 +199,7 @@ queue.activateConsumer ( onMessage: (msg: Message) => any,
 >
 > ##### parameters
 > -   `onMessage: (msg: Message) => any` : function that processes the messages.
+>     For RPC calls, the return value of this function is returned to the RPC caller, if the function returns a `Promise`, the resolved result will be returned.
 > -   `options?: Queue.ActivateConsumerOptions` : consumer options as defined in [amqplib](http://www.squaremobius.net/amqp.node/channel_api.html#channel_consume).
 >
 > ##### result
@@ -243,10 +244,28 @@ queue.activateConsumer ( onMessage: (msg: Message) => any,
 > // rpc client
 > var param = {
 >     name: "test",
->     value: "This is a test!"
+>     value: "This is a Message test!"
 > }
 > queue.rpc(param).then((result) => {
->     console.log(result.getContent()); // should result in 'This is a test!'
+>     console.log(result.getContent()); // should result in 'This is a Message test!'
+> }
+>
+> // rpc server that returns a Promise
+> queue.activateConsumer((msg) => {
+>     var rpcParameters = msg.getContent();
+>     return new Promise((resolve, reject) => {
+>          setTimeout(() => {
+>              resolve(rpcParameters.value);
+>          }, 1000);
+>     });
+> });
+> // rpc client
+> var param = {
+>     name: "test",
+>     value: "This is a Promise test!"
+> }
+> queue.rpc(param).then((result) => {
+>     console.log(result.getContent()); // should result in 'This is a Promise test!'
 > }
 > ```
 
