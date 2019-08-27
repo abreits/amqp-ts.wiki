@@ -4,11 +4,11 @@ amqp-ts (AMQP TypeScript)
 ## Table of Contents
 
 - [Overview](#overview)
-- [What's New](What's New)
+- [What's New](What's-New)
 - [Roadmap](Roadmap)
 - [Logging](Logging)
-- [Building the Library](Building the Library)
-- [API Reference](API Reference)
+- [Building the Library](Building-the-Library)
+- [API Reference](API-Reference)
 
 
 Overview    <a name="overview"></a>
