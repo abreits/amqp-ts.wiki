@@ -22,7 +22,7 @@ The amqp-ts API uses the following 3 classes:
 - [fields](Message-class#fields)
 - [properties](Message-class#properties)
 
-##### [Exchange-class](Exchange class)
+##### [Exchange-class](Exchange-class)
 - [constructor](Exchange-class#constructor)
 - [delete](Exchange-class#delete)
 - [close](Exchange-class#close)
