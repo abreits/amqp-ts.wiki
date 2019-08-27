@@ -22,7 +22,7 @@ The Queue class defines an AMQP queue. Normally only created from within a conne
 
 ##### properties
 
-- [initialized](Queue class#initialized)
+- [initialized](Queue-class#initialized)
 - [name](#name)
 
 ## Detailed reference
