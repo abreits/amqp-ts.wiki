@@ -175,7 +175,6 @@ queue.rpc ( requestParameters: any): Promise<Message>
 >   - *Buffer* : send the content as is (no preprocessing)
 >   - *string* : create a Buffer from the string and send that buffer
 >   - *everything else* : create a Buffer from the to JSON converted object and, if not defined, set the contentType option to `"application/json"`
-> -   `routingKey?: string` : routing key for the message, defaults to `""`.
 >
 > ##### result
 > -   `Promise<Message>` : promise that resolves when the result is received
